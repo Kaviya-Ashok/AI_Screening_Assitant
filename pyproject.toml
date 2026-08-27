@@ -1,0 +1,30 @@
+[project]
+name = "tonik-screening-assistant"
+version = "0.1.0"
+description = "AI Candidate Prequalification & Screening Assistant"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "google-genai",
+    "pydantic",
+    "pymupdf",
+    "python-docx",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["services", "models", "hr_app", "candidate_app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
